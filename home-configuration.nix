@@ -31,7 +31,9 @@ let
   bpmnModeler = lib.optional (nixglConfig != null && nixglConfig.nvidiaVersion != null) (
     pkgs.writeShellScriptBin "bpmn-modeler" ''
       exec env GDK_BACKEND=x11 nixGLNvidia \
-        ${operatonBpmnModeler.packages.${pkgs.system}.default}/bin/operaton-modeler "$@"
+        ${
+          operatonBpmnModeler.packages.${pkgs.stdenv.hostPlatform.system}.default
+        }/bin/operaton-modeler "$@"
     ''
   );
   tmpDir = "${config.home.homeDirectory}/MyTemp";

@@ -28,6 +28,7 @@ in
     };
     nushell = {
       enable = true;
+      loadSessionVariables = false;
       extraConfig = ''
         $env.config.show_banner = false
       '';
